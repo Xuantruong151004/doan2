@@ -1,0 +1,33 @@
+import { Category } from './category.entity';
+import { OrderItem } from './order-item.entity';
+import { Review } from './review.entity';
+export declare class Product {
+    id: number;
+    name: string;
+    slug: string;
+    description: string;
+    price: number;
+    salePrice: number;
+    costPrice: number;
+    sku: string;
+    stockQuantity: number;
+    lowStockThreshold: number;
+    brand: string;
+    model: string;
+    color: string;
+    storage: string;
+    ram: string;
+    imageUrl: string;
+    gallery: string[];
+    specifications: Record<string, any>;
+    categoryId: number;
+    category: Category;
+    isActive: boolean;
+    isFeatured: boolean;
+    metaTitle: string;
+    metaDescription: string;
+    orderItems: OrderItem[];
+    reviews: Review[];
+    createdAt: Date;
+    updatedAt: Date;
+}
