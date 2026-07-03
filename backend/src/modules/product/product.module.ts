@@ -1,3 +1,7 @@
+/**
+ * PRODUCT MODULE - Quản lý sản phẩm
+ * Chức năng: Kết nối Controller, Service và cấu hình TypeORM cho Product và Category Entities.
+ */
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 

@@ -14,6 +14,7 @@ const typeorm_1 = require("typeorm");
 const category_entity_1 = require("./category.entity");
 const order_item_entity_1 = require("./order-item.entity");
 const review_entity_1 = require("./review.entity");
+const wishlist_entity_1 = require("./wishlist.entity");
 let Product = class Product {
 };
 exports.Product = Product;
@@ -122,6 +123,10 @@ __decorate([
     (0, typeorm_1.OneToMany)(() => review_entity_1.Review, (review) => review.product),
     __metadata("design:type", Array)
 ], Product.prototype, "reviews", void 0);
+__decorate([
+    (0, typeorm_1.OneToMany)(() => wishlist_entity_1.Wishlist, (wishlist) => wishlist.product),
+    __metadata("design:type", Array)
+], Product.prototype, "wishlists", void 0);
 __decorate([
     (0, typeorm_1.CreateDateColumn)(),
     __metadata("design:type", Date)

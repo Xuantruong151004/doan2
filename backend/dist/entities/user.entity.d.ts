@@ -1,5 +1,6 @@
 import { Order } from './order.entity';
 import { Review } from './review.entity';
+import { Wishlist } from './wishlist.entity';
 export declare enum CustomerType {
     REGULAR = "regular",
     SILVER = "silver",
@@ -24,6 +25,7 @@ export declare class User {
     emailVerified: boolean;
     orders: Order[];
     reviews: Review[];
+    wishlists: Wishlist[];
     createdAt: Date;
     updatedAt: Date;
     lastLoginAt: Date;

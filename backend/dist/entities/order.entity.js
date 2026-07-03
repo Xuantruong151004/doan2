@@ -29,6 +29,8 @@ var PaymentMethod;
     PaymentMethod["BANK_TRANSFER"] = "bank_transfer";
     PaymentMethod["CREDIT_CARD"] = "credit_card";
     PaymentMethod["E_WALLET"] = "e_wallet";
+    PaymentMethod["VNPAY"] = "vnpay";
+    PaymentMethod["MOMO"] = "momo";
 })(PaymentMethod || (exports.PaymentMethod = PaymentMethod = {}));
 var PaymentStatus;
 (function (PaymentStatus) {
@@ -125,6 +127,14 @@ __decorate([
     (0, typeorm_1.Column)({ length: 100, nullable: true }),
     __metadata("design:type", String)
 ], Order.prototype, "shippingWard", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ length: 50, nullable: true }),
+    __metadata("design:type", String)
+], Order.prototype, "voucherCode", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ length: 100, nullable: true }),
+    __metadata("design:type", String)
+], Order.prototype, "transactionId", void 0);
 __decorate([
     (0, typeorm_1.Column)({ type: 'text', nullable: true }),
     __metadata("design:type", String)

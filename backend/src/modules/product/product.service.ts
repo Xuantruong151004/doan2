@@ -5,6 +5,10 @@ import { Repository, Like, FindOptionsWhere } from 'typeorm';
 import { Product } from '../../entities/product.entity';
 import { CreateProductDto, UpdateProductDto, QueryProductDto } from './dto/product.dto';
 
+/**
+ * PRODUCT SERVICE - Logic xử lý sản phẩm
+ * Chức năng: Quản lý danh sách SP, tìm kiếm nâng cao (lọc theo giá, thương hiệu, danh mục), tạo slug và quản lý tồn kho.
+ */
 @Injectable()
 export class ProductService {
     constructor(
@@ -18,7 +22,8 @@ export class ProductService {
             ...createProductDto,
             slug,
         });
-        return this.productRepository.save(product);
+        const saved = await this.productRepository.save(product);
+        return saved;
     }
 
     async findAll(query: QueryProductDto) {
@@ -107,18 +112,29 @@ export class ProductService {
     }
 
     async update(id: number, updateProductDto: UpdateProductDto): Promise<Product> {
-        const product = await this.findOne(id);
+        const product = await this.productRepository.findOne({
+            where: { id },
+            relations: ['category', 'reviews', 'reviews.user'],
+        });
+
+        if (!product) {
+            throw new NotFoundException(`Product with ID ${id} not found`);
+        }
 
         if (updateProductDto.name && updateProductDto.name !== product.name) {
             updateProductDto['slug'] = this.generateSlug(updateProductDto.name);
         }
 
         Object.assign(product, updateProductDto);
-        return this.productRepository.save(product);
+        const saved = await this.productRepository.save(product);
+        return saved;
     }
 
     async remove(id: number): Promise<void> {
-        const product = await this.findOne(id);
+        const product = await this.productRepository.findOne({ where: { id } });
+        if (!product) {
+            throw new NotFoundException(`Product with ID ${id} not found`);
+        }
         await this.productRepository.remove(product);
     }
 

@@ -265,11 +265,15 @@ import { Order } from '../../../core/models';
     }
   `]
 })
+/**
+ * ORDER MANAGEMENT COMPONENT - Quản lý đơn hàng
+ * Chức năng: Hiển thị danh sách đơn hàng, lọc theo trạng thái, cập nhật trạng thái đơn (admin)
+ */
 export class OrderManagementComponent implements OnInit {
-  orders = signal<Order[]>([]);
+  orders = signal<Order[]>([]);       // Danh sách đơn hàng
   loading = signal(true);
   progressing = signal(false);
-  statusFilter = '';
+  statusFilter = '';                  // Bộ lọc trạng thái
 
   constructor(private orderService: OrderService) { }
 
@@ -277,25 +281,23 @@ export class OrderManagementComponent implements OnInit {
     this.loadOrders();
   }
 
-  loadOrders(): void {
+  loadOrders(): void {                // Load đơn hàng với filter hiện tại
     this.loading.set(true);
     this.orderService.getAllOrders({ status: this.statusFilter || undefined }).subscribe({
       next: (response) => {
         this.orders.set(response.data);
         this.loading.set(false);
       },
-      error: () => {
-        this.loading.set(false);
-      },
+      error: () => { this.loading.set(false); },
     });
   }
 
-  filterByStatus(event: Event): void {
+  filterByStatus(event: Event): void { // Thay đổi filter
     this.statusFilter = (event.target as HTMLSelectElement).value;
     this.loadOrders();
   }
 
-  updateStatus(orderId: number, event: Event): void {
+  updateStatus(orderId: number, event: Event): void { // Cập nhật trạng thái
     const status = (event.target as HTMLSelectElement).value;
     this.orderService.updateOrderStatus(orderId, status).subscribe({
       next: () => this.loadOrders(),
@@ -303,16 +305,14 @@ export class OrderManagementComponent implements OnInit {
     });
   }
 
-  confirmOrder(orderId: number): void {
+  confirmOrder(orderId: number): void { // Xác nhận nhanh đơn hàng
     this.orderService.updateOrderStatus(orderId, 'confirmed').subscribe({
-      next: () => {
-        this.loadOrders();
-      },
+      next: () => { this.loadOrders(); },
       error: () => alert('Không thể xác nhận đơn hàng'),
     });
   }
 
-  getPaymentLabel(status: string): string {
+  getPaymentLabel(status: string): string { // Display text cho trạng thái thanh toán
     const labels: Record<string, string> = {
       pending: 'Chưa thanh toán',
       paid: 'Đã thanh toán',
@@ -322,18 +322,15 @@ export class OrderManagementComponent implements OnInit {
     return labels[status] || status;
   }
 
-  formatPrice(price: number): string {
-    return new Intl.NumberFormat('vi-VN', {
-      style: 'currency',
-      currency: 'VND',
-    }).format(price);
+  formatPrice(price: number): string { // Format tiền VND
+    return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price);
   }
 
-  formatDate(date: Date): string {
+  formatDate(date: Date): string {     // Format ngày
     return new Date(date).toLocaleDateString('vi-VN');
   }
 
-  progressAllOrders(): void {
+  progressAllOrders(): void {          // (Test function) Tiến hành tất cả đơn hàng
     this.progressing.set(true);
     this.orderService.progressAllNow().subscribe({
       next: () => {

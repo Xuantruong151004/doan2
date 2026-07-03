@@ -4,10 +4,10 @@ import { RouterLink } from '@angular/router';
 import { CartService } from '../../core/services/cart.service';
 
 @Component({
-    selector: 'app-cart',
-    standalone: true,
-    imports: [RouterLink],
-    template: `
+  selector: 'app-cart',
+  standalone: true,
+  imports: [RouterLink],
+  template: `
     <section class="cart-page">
       <div class="container">
         <h1>Giỏ hàng</h1>
@@ -70,7 +70,7 @@ import { CartService } from '../../core/services/cart.service';
       </div>
     </section>
   `,
-    styles: [`
+  styles: [`
     .cart-page {
       padding: 40px 0;
     }
@@ -250,21 +250,22 @@ import { CartService } from '../../core/services/cart.service';
     }
   `]
 })
+/**
+ * CART COMPONENT - Trang giỏ hàng
+ * Chức năng: Hiển thị SP trong giỏ, tăng/giảm SL, xóa SP, tính tổng tiền, chuyển checkout
+ */
 export class CartComponent {
-    constructor(public cartService: CartService) { }
+  constructor(public cartService: CartService) { }
 
-    updateQuantity(productId: number, quantity: number): void {
-        this.cartService.updateQuantity(productId, quantity);
-    }
+  updateQuantity(productId: number, quantity: number): void {  // Cập nhật SL SP
+    this.cartService.updateQuantity(productId, quantity);
+  }
 
-    removeItem(productId: number): void {
-        this.cartService.removeFromCart(productId);
-    }
+  removeItem(productId: number): void {                        // Xóa SP khỏi giỏ
+    this.cartService.removeFromCart(productId);
+  }
 
-    formatPrice(price: number): string {
-        return new Intl.NumberFormat('vi-VN', {
-            style: 'currency',
-            currency: 'VND',
-        }).format(price);
-    }
+  formatPrice(price: number): string {                         // Format giá VND
+    return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price);
+  }
 }

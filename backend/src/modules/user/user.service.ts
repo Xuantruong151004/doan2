@@ -6,6 +6,10 @@ import * as bcrypt from 'bcrypt';
 import { User } from '../../entities/user.entity';
 import { UpdateUserDto } from './dto/user.dto';
 
+/**
+ * USER SERVICE - Logic xử lý tài khoản người dùng
+ * Chức năng: Tìm kiếm user, quản lý profile, cập nhật thông tin và kích hoạt/khóa tài khoản.
+ */
 @Injectable()
 export class UserService {
     constructor(

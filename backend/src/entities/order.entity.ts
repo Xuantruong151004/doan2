@@ -26,6 +26,8 @@ export enum PaymentMethod {
     BANK_TRANSFER = 'bank_transfer',
     CREDIT_CARD = 'credit_card',
     E_WALLET = 'e_wallet',
+    VNPAY = 'vnpay',
+    MOMO = 'momo',
 }
 
 export enum PaymentStatus {
@@ -35,6 +37,10 @@ export enum PaymentStatus {
     REFUNDED = 'refunded',
 }
 
+/**
+ * ORDER ENTITY - Thông tin đơn hàng
+ * Chức năng: Lưu trữ thông tin đơn đặt hàng, tổng tiền, trạng thái thanh toán, giao hàng và thông tin người nhận.
+ */
 @Entity('orders')
 export class Order {
     @PrimaryGeneratedColumn()
@@ -50,7 +56,7 @@ export class Order {
     @JoinColumn({ name: 'user_id' })
     user: User;
 
-    // Amounts
+    // Số tiền
     @Column({ type: 'decimal', precision: 15, scale: 2 })
     subtotal: number;
 
@@ -63,7 +69,7 @@ export class Order {
     @Column({ type: 'decimal', precision: 15, scale: 2 })
     totalAmount: number;
 
-    // Status
+    // Trạng thái
     @Column({
         type: 'enum',
         enum: OrderStatus,
@@ -71,7 +77,7 @@ export class Order {
     })
     status: OrderStatus;
 
-    // Payment
+    // Thanh toán
     @Column({
         type: 'enum',
         enum: PaymentMethod,
@@ -89,7 +95,7 @@ export class Order {
     @Column({ type: 'timestamp', nullable: true })
     paidAt: Date;
 
-    // Shipping Info
+    // Thông tin giao hàng
     @Column({ length: 100 })
     shippingName: string;
 
@@ -108,18 +114,26 @@ export class Order {
     @Column({ length: 100, nullable: true })
     shippingWard: string;
 
-    // Notes
+    // Voucher
+    @Column({ length: 50, nullable: true })
+    voucherCode: string;
+
+    // Mã giao dịch thanh toán online
+    @Column({ length: 100, nullable: true })
+    transactionId: string;
+
+    // Ghi chú
     @Column({ type: 'text', nullable: true })
     notes: string;
 
     @Column({ type: 'text', nullable: true })
     adminNotes: string;
 
-    // Order Items
+    // Chi tiết đơn hàng
     @OneToMany(() => OrderItem, (orderItem) => orderItem.order, { cascade: true })
     orderItems: OrderItem[];
 
-    // Timestamps
+    // Thời gian
     @CreateDateColumn()
     createdAt: Date;
 

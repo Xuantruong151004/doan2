@@ -4,6 +4,9 @@ import { FormsModule } from '@angular/forms';
 
 import { ProductService } from '../../../core/services/product.service';
 import { CartService } from '../../../core/services/cart.service';
+import { WishlistService } from '../../../core/services/wishlist.service';
+import { CompareService } from '../../../core/services/compare.service';
+import { AuthService } from '../../../core/services/auth.service';
 import { Product } from '../../../core/models';
 
 @Component({
@@ -118,6 +121,18 @@ import { Product } from '../../../core/models';
                 <button class="btn btn-buy-now btn-lg" (click)="buyNow()" [disabled]="product()!.stockQuantity === 0">
                   <span class="material-icons">flash_on</span>
                   Mua ngay
+                </button>
+              </div>
+
+              <!-- Wishlist & Compare -->
+              <div class="action-extras">
+                <button class="extra-btn" [class.wishlisted]="wishlistService.isInWishlist(product()!.id)" (click)="toggleWishlist()">
+                  <span class="material-icons">{{ wishlistService.isInWishlist(product()!.id) ? 'favorite' : 'favorite_border' }}</span>
+                  {{ wishlistService.isInWishlist(product()!.id) ? 'Đã thêm vào yêu thích' : 'Thêm vào yêu thích' }}
+                </button>
+                <button class="extra-btn" [class.compared]="compareService.isInCompare(product()!.id)" (click)="toggleCompare()">
+                  <span class="material-icons">compare_arrows</span>
+                  {{ compareService.isInCompare(product()!.id) ? 'Đã thêm so sánh' : 'So sánh sản phẩm' }}
                 </button>
               </div>
 
@@ -616,6 +631,51 @@ import { Product } from '../../../core/models';
         flex-direction: column;
       }
     }
+
+    /* Wishlist & Compare extras */
+    .action-extras {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .extra-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
+      background: white;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .extra-btn .material-icons { font-size: 20px; }
+
+    .extra-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .extra-btn.wishlisted {
+      border-color: #ef4444;
+      color: #ef4444;
+      background: #fff1f2;
+    }
+
+    .extra-btn.compared {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #eff6ff;
+    }
   `]
 })
 export class ProductDetailComponent implements OnInit {
@@ -630,6 +690,9 @@ export class ProductDetailComponent implements OnInit {
     private router: Router,
     private productService: ProductService,
     private cartService: CartService,
+    public wishlistService: WishlistService,
+    public compareService: CompareService,
+    private authService: AuthService,
   ) { }
 
   ngOnInit(): void {
@@ -688,6 +751,34 @@ export class ProductDetailComponent implements OnInit {
       this.router.navigate(['/checkout']);
     }
   }
+
+  toggleWishlist(): void {
+    const p = this.product();
+    if (!p) return;
+    if (!this.authService.isLoggedIn()) {
+      this.router.navigate(['/login']);
+      return;
+    }
+    this.wishlistService.toggle(p.id).subscribe();
+  }
+
+  toggleCompare(): void {
+    const p = this.product();
+    if (!p) return;
+    if (this.compareService.isInCompare(p.id)) {
+      this.compareService.removeFromCompare(p.id);
+    } else {
+      const added = this.compareService.addToCompare(p);
+      if (!added) {
+        alert('Chỉ có thể so sánh tối đa 4 sản phẩm. Vui lòng xóa bớt sản phẩm trong danh sách so sánh.');
+      } else {
+        // Gợi ý đến trang so sánh
+        const go = confirm('Đã thêm vào danh sách so sánh! Bạn có muốn xem so sánh ngay không?');
+        if (go) this.router.navigate(['/compare']);
+      }
+    }
+  }
+
 
   formatPrice(price: number): string {
     return new Intl.NumberFormat('vi-VN', {

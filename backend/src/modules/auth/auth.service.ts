@@ -1,3 +1,7 @@
+/**
+ * AUTH SERVICE - Logic xử lý xác thực
+ * Chức năng: Đăng ký/đăng nhập khách hàng, đăng nhập admin, tạo JWT token và xác thực người dùng.
+ */
 import { Injectable, UnauthorizedException, ConflictException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { InjectRepository } from '@nestjs/typeorm';

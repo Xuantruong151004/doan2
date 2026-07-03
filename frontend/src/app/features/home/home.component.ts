@@ -261,9 +261,13 @@ import { Product, Category } from '../../core/models';
     }
   `]
 })
+/**
+ * HOME COMPONENT - Trang chủ
+ * Chức năng: Hiển thị banner, danh mục, SP nổi bật, các feature của shop
+ */
 export class HomeComponent implements OnInit {
-  featuredProducts = signal<Product[]>([]);
-  categories = signal<Category[]>([]);
+  featuredProducts = signal<Product[]>([]);  // SP nổi bật
+  categories = signal<Category[]>([]);       // Danh mục
 
   constructor(
     private productService: ProductService,
@@ -276,34 +280,31 @@ export class HomeComponent implements OnInit {
     this.loadCategories();
   }
 
-  private loadFeaturedProducts(): void {
+  private loadFeaturedProducts(): void {     // Load 8 SP nổi bật
     this.productService.getFeaturedProducts(8).subscribe({
       next: (products) => this.featuredProducts.set(products),
       error: (err) => console.error('Failed to load products', err),
     });
   }
 
-  private loadCategories(): void {
+  private loadCategories(): void {           // Load danh mục
     this.categoryService.getCategories().subscribe({
       next: (categories) => this.categories.set(categories),
       error: (err) => console.error('Failed to load categories', err),
     });
   }
 
-  addToCart(product: Product): void {
+  addToCart(product: Product): void {        // Thêm SP vào giỏ
     if (!this.cartService.addToCart(product, 1)) {
       alert('Vui lòng đăng nhập để thêm sản phẩm vào giỏ hàng');
     }
   }
 
-  formatPrice(price: number): string {
-    return new Intl.NumberFormat('vi-VN', {
-      style: 'currency',
-      currency: 'VND',
-    }).format(price);
+  formatPrice(price: number): string {       // Format giá VND
+    return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price);
   }
 
-  getDiscountPercent(product: Product): number {
+  getDiscountPercent(product: Product): number {  // Tính % giảm giá
     if (!product.salePrice) return 0;
     return Math.round((1 - product.salePrice / product.price) * 100);
   }

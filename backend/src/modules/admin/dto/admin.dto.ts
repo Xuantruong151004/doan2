@@ -1,3 +1,7 @@
+/**
+ * ADMIN DTO - Đối tượng vận chuyển dữ liệu quản trị
+ * Chức năng: Định nghĩa cấu trúc dữ liệu cho quản lý Admin, Vai trò (Role) và Quyền hạn (Permission).
+ */
 import {
     IsString,
     IsEmail,

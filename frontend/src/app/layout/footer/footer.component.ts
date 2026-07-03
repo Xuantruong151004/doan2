@@ -2,10 +2,10 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
-    selector: 'app-footer',
-    standalone: true,
-    imports: [RouterLink],
-    template: `
+  selector: 'app-footer',
+  standalone: true,
+  imports: [RouterLink],
+  template: `
     <footer class="footer">
       <div class="container">
         <div class="footer-grid">
@@ -47,11 +47,11 @@ import { RouterLink } from '@angular/router';
             <ul class="contact-list">
               <li>
                 <span class="material-icons">location_on</span>
-                <span>123 Đường ABC, Quận 1, TP.HCM</span>
+                <span>33 Tôn Thất Bách, Ghềnh Ráng, Quy Nhơn</span>
               </li>
               <li>
                 <span class="material-icons">phone</span>
-                <span>1900 1234</span>
+                <span>0327488620</span>
               </li>
               <li>
                 <span class="material-icons">email</span>
@@ -68,7 +68,7 @@ import { RouterLink } from '@angular/router';
       </div>
     </footer>
   `,
-    styles: [`
+  styles: [`
     .footer {
       background: var(--bg-dark);
       color: white;

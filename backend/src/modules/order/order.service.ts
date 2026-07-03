@@ -7,7 +7,14 @@ import { OrderItem } from '../../entities/order-item.entity';
 import { Product } from '../../entities/product.entity';
 import { User } from '../../entities/user.entity';
 import { CreateOrderDto, UpdateOrderStatusDto, QueryOrderDto } from './dto/order.dto';
+import { VoucherService } from '../voucher/voucher.service';
+import { NotificationService } from '../notification/notification.service';
+import { NotificationType } from '../../entities/notification.entity';
 
+/**
+ * ORDER SERVICE - Logic xử lý đơn hàng
+ * Chức năng: Tạo đơn hàng (trừ tồn kho, tính điểm thưởng), quản lý trạng thái giao hàng, thanh toán và hủy đơn.
+ */
 @Injectable()
 export class OrderService {
     constructor(
@@ -19,10 +26,12 @@ export class OrderService {
         private productRepository: Repository<Product>,
         @InjectRepository(User)
         private userRepository: Repository<User>,
+        private voucherService: VoucherService,
+        private notificationService: NotificationService,
     ) { }
 
     async create(userId: number, createOrderDto: CreateOrderDto): Promise<Order> {
-        const { items, ...orderData } = createOrderDto;
+        const { items, voucherCode, ...orderData } = createOrderDto;
 
         // Validate products and calculate totals
         let subtotal = 0;
@@ -60,7 +69,10 @@ export class OrderService {
             await this.productRepository.save(product);
         }
 
-        const totalAmount = subtotal - (orderData.discountAmount || 0) + (orderData.shippingFee || 0);
+        let discountAmount = orderData.discountAmount || 0;
+        const shippingFee = orderData.shippingFee || 0;
+
+        const totalAmount = subtotal - discountAmount + shippingFee;
 
         // Generate order code
         const orderCode = this.generateOrderCode();
@@ -74,7 +86,26 @@ export class OrderService {
             totalAmount,
         });
 
+        // Áp dụng voucher nếu có
+        if (voucherCode) {
+            order.voucherCode = voucherCode.toUpperCase();
+        }
+
         const savedOrder = await this.orderRepository.save(order);
+
+        // Xử lý voucher sau khi có orderId
+        if (voucherCode) {
+            const voucherDiscount = await this.voucherService.applyVoucher(
+                userId,
+                voucherCode,
+                subtotal,
+                savedOrder.id,
+            );
+            // Cập nhật lại discount và total
+            savedOrder.discountAmount = voucherDiscount;
+            savedOrder.totalAmount = subtotal - voucherDiscount + shippingFee;
+            await this.orderRepository.save(savedOrder);
+        }
 
         // Create order items
         for (const item of orderItems) {
@@ -93,7 +124,17 @@ export class OrderService {
             await this.userRepository.save(user);
         }
 
-        return this.findOne(savedOrder.id);
+        const result = await this.findOne(savedOrder.id);
+
+        // Gửi thông báo cho admin
+        await this.notificationService.notifyAdmin(
+            NotificationType.NEW_ORDER,
+            'Đơn hàng mới',
+            `Đơn hàng ${savedOrder.orderCode} từ khách hàng, tổng tiền: ${Number(savedOrder.totalAmount).toLocaleString('vi-VN')}đ`,
+            { orderId: savedOrder.id, orderCode: savedOrder.orderCode },
+        );
+
+        return result;
     }
 
     async findAll(query: QueryOrderDto) {
@@ -178,7 +219,27 @@ export class OrderService {
             order.adminNotes = updateDto.adminNotes;
         }
 
-        return this.orderRepository.save(order);
+        const saved = await this.orderRepository.save(order);
+
+        // Gửi thông báo cho khách hàng
+        const statusMessages: Record<string, string> = {
+            [OrderStatus.CONFIRMED]: 'Đơn hàng đã được xác nhận',
+            [OrderStatus.PROCESSING]: 'Đơn hàng đang được xử lý',
+            [OrderStatus.SHIPPING]: 'Đơn hàng đang được giao',
+            [OrderStatus.DELIVERED]: 'Đơn hàng đã giao thành công',
+        };
+
+        if (statusMessages[updateDto.status]) {
+            await this.notificationService.notifyCustomer(
+                order.userId,
+                NotificationType.ORDER_STATUS_CHANGED,
+                'Cập nhật đơn hàng',
+                `${statusMessages[updateDto.status]} - Mã đơn: ${order.orderCode}`,
+                { orderId: order.id, orderCode: order.orderCode, status: updateDto.status },
+            );
+        }
+
+        return saved;
     }
 
     async cancelOrder(id: number, userId?: number): Promise<Order> {
@@ -203,8 +264,24 @@ export class OrderService {
             }
         }
 
+        // Hoàn lại voucher nếu có
+        if (order.voucherCode) {
+            await this.voucherService.revertVoucher(order.id);
+        }
+
         order.status = OrderStatus.CANCELLED;
-        return this.orderRepository.save(order);
+        const saved = await this.orderRepository.save(order);
+
+        // Gửi thông báo huỷ đơn
+        await this.notificationService.notifyCustomer(
+            order.userId,
+            NotificationType.ORDER_CANCELLED,
+            'Đơn hàng đã hủy',
+            `Đơn hàng ${order.orderCode} đã được hủy`,
+            { orderId: order.id, orderCode: order.orderCode },
+        );
+
+        return saved;
     }
 
     private generateOrderCode(): string {

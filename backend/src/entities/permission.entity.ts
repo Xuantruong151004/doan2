@@ -7,6 +7,10 @@ import {
 } from 'typeorm';
 import { Role } from './role.entity';
 
+/**
+ * PERMISSION ENTITY - Quyền hạn truy cập
+ * Chức năng: Định nghĩa chi tiết các hành động (Action) trên từng tài nguyên (Resource).
+ */
 @Entity('permissions')
 export class Permission {
     @PrimaryGeneratedColumn()

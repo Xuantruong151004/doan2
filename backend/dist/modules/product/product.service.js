@@ -27,7 +27,8 @@ let ProductService = class ProductService {
             ...createProductDto,
             slug,
         });
-        return this.productRepository.save(product);
+        const saved = await this.productRepository.save(product);
+        return saved;
     }
     async findAll(query) {
         const { page = 1, limit = 10, search, categoryId, brand, minPrice, maxPrice, isActive = true, isFeatured, sortBy = 'createdAt', sortOrder = 'DESC', } = query;
@@ -87,15 +88,25 @@ let ProductService = class ProductService {
         return product;
     }
     async update(id, updateProductDto) {
-        const product = await this.findOne(id);
+        const product = await this.productRepository.findOne({
+            where: { id },
+            relations: ['category', 'reviews', 'reviews.user'],
+        });
+        if (!product) {
+            throw new common_1.NotFoundException(`Product with ID ${id} not found`);
+        }
         if (updateProductDto.name && updateProductDto.name !== product.name) {
             updateProductDto['slug'] = this.generateSlug(updateProductDto.name);
         }
         Object.assign(product, updateProductDto);
-        return this.productRepository.save(product);
+        const saved = await this.productRepository.save(product);
+        return saved;
     }
     async remove(id) {
-        const product = await this.findOne(id);
+        const product = await this.productRepository.findOne({ where: { id } });
+        if (!product) {
+            throw new common_1.NotFoundException(`Product with ID ${id} not found`);
+        }
         await this.productRepository.remove(product);
     }
     async updateStock(id, quantity) {

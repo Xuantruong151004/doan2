@@ -1,3 +1,7 @@
+/**
+ * ADMIN GUARD - Phân quyền Admin
+ * Chức năng: Kiểm tra xem người dùng đã đăng nhập có phải là Admin hay không để cho phép truy cập.
+ */
 import { Injectable, CanActivate, ExecutionContext, ForbiddenException } from '@nestjs/common';
 
 @Injectable()

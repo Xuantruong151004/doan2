@@ -1,3 +1,7 @@
+/**
+ * ORDER SCHEDULER SERVICE - Tự động hóa tiến độ đơn hàng
+ * Chức năng: Chạy ngầm (Cron job) để tự động cập nhật trạng thái đơn hàng theo thời gian (Confirmed -> Processing -> Shipping -> Delivered).
+ */
 import { Injectable, Logger } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { InjectRepository } from '@nestjs/typeorm';

@@ -1,3 +1,7 @@
+/**
+ * USER DTO - Các đối tượng vận chuyển dữ liệu người dùng
+ * Chức năng: Định nghĩa cấu trúc và validate dữ liệu khi cập nhật thông tin User
+ */
 import { IsString, IsOptional, MinLength } from 'class-validator';
 
 export class UpdateUserDto {

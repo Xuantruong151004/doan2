@@ -1,11 +1,11 @@
 import {
   BrowserModule,
   DomRendererFactory2
-} from "./chunk-XUHIO2SD.js";
-import "./chunk-DTAJYDMH.js";
+} from "./chunk-HMZDFT65.js";
+import "./chunk-UBFZY5XG.js";
 import {
   DOCUMENT
-} from "./chunk-GSWBHSRT.js";
+} from "./chunk-IMQTBYFO.js";
 import {
   ANIMATION_MODULE_TYPE,
   ChangeDetectionScheduler,
@@ -23,11 +23,12 @@ import {
   ɵɵdefineInjector,
   ɵɵdefineNgModule,
   ɵɵinject
-} from "./chunk-6JJ7KVRE.js";
+} from "./chunk-OSZEX6WS.js";
+import "./chunk-E5ECCKE6.js";
 import {
   __objRest,
   __spreadValues
-} from "./chunk-T4QU4GDF.js";
+} from "./chunk-XWLXMCJQ.js";
 
 // node_modules/@angular/animations/fesm2022/animations.mjs
 var AnimationMetadataType;

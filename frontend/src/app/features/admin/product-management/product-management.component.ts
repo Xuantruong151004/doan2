@@ -431,6 +431,10 @@ import { Product } from '../../../core/models';
     }
   `]
 })
+/**
+ * PRODUCT MANAGEMENT COMPONENT - Quản lý sản phẩm (Admin)
+ * Chức năng: Hiển thị danh sách SP, thêm/sửa/xóa sản phẩm
+ */
 export class ProductManagementComponent implements OnInit {
   products = signal<Product[]>([]);
   loading = signal(true);
@@ -450,25 +454,15 @@ export class ProductManagementComponent implements OnInit {
     this.loadProducts();
   }
 
-  getEmptyProduct(): Partial<Product> {
+  getEmptyProduct(): Partial<Product> {                 // Khởi tạo object SP rỗng
     return {
-      name: '',
-      brand: '',
-      sku: '',
-      price: 0,
-      salePrice: undefined,
-      stockQuantity: 0,
-      description: '',
-      imageUrl: '',
-      color: '',
-      storage: '',
-      ram: '',
-      isActive: true,
-      isFeatured: false,
+      name: '', brand: '', sku: '', price: 0, salePrice: undefined,
+      stockQuantity: 0, description: '', imageUrl: '', color: '',
+      storage: '', ram: '', isActive: true, isFeatured: false,
     };
   }
 
-  loadProducts(): void {
+  loadProducts(): void {                                // Load danh sách SP (có phân trang, search)
     this.loading.set(true);
     this.productService.getProducts({
       page: this.currentPage(),
@@ -480,51 +474,35 @@ export class ProductManagementComponent implements OnInit {
         this.totalPages.set(response.meta?.totalPages || 1);
         this.loading.set(false);
       },
-      error: () => {
-        this.loading.set(false);
-      },
+      error: () => { this.loading.set(false); },
     });
   }
 
-  goToPage(page: number): void {
+  goToPage(page: number): void {                        // Chuyển trang
     this.currentPage.set(page);
     this.loadProducts();
   }
 
-  openAddModal(): void {
+  openAddModal(): void {                                // Mở modal thêm mới
     this.isEditMode = false;
     this.editingProductId = null;
     this.editProduct = this.getEmptyProduct();
     this.showModal = true;
   }
 
-  openEditModal(product: Product): void {
+  openEditModal(product: Product): void {               // Mở modal chỉnh sửa
     this.isEditMode = true;
     this.editingProductId = product.id;
-    this.editProduct = {
-      name: product.name,
-      brand: product.brand,
-      sku: product.sku,
-      price: product.price,
-      salePrice: product.salePrice,
-      stockQuantity: product.stockQuantity,
-      description: product.description,
-      imageUrl: product.imageUrl,
-      color: product.color,
-      storage: product.storage,
-      ram: product.ram,
-      isActive: product.isActive,
-      isFeatured: product.isFeatured,
-    };
+    this.editProduct = { ...product };                  // Copy data vào form
     this.showModal = true;
   }
 
-  closeModal(): void {
+  closeModal(): void {                                  // Đóng modal
     this.showModal = false;
     this.editProduct = this.getEmptyProduct();
   }
 
-  saveProduct(): void {
+  saveProduct(): void {                                 // Lưu sản phẩm (Thêm mới/Cập nhật)
     if (!this.editProduct.name || !this.editProduct.price) {
       alert('Vui lòng nhập tên và giá sản phẩm');
       return;
@@ -563,7 +541,7 @@ export class ProductManagementComponent implements OnInit {
     }
   }
 
-  deleteProduct(id: number): void {
+  deleteProduct(id: number): void {                     // Xóa sản phẩm
     if (confirm('Bạn có chắc chắn muốn xóa sản phẩm này?')) {
       this.productService.deleteProduct(id).subscribe({
         next: () => this.loadProducts(),
@@ -572,10 +550,7 @@ export class ProductManagementComponent implements OnInit {
     }
   }
 
-  formatPrice(price: number): string {
-    return new Intl.NumberFormat('vi-VN', {
-      style: 'currency',
-      currency: 'VND',
-    }).format(price);
+  formatPrice(price: number): string {                  // Format giá VND
+    return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price);
   }
 }

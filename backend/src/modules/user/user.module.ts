@@ -1,3 +1,7 @@
+/**
+ * USER MODULE - Quản lý người dùng
+ * Chức năng: Kết nối Controller, Service và cấu hình TypeORM cho User Entity.
+ */
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 

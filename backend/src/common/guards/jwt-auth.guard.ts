@@ -1,3 +1,7 @@
+/**
+ * JWT AUTH GUARD - Bảo vệ tài nguyên bằng JWT Token
+ * Chức năng: Kích hoạt cơ chế kiểm tra token tự động thông qua Passport JWT Strategy.
+ */
 import { ExecutionContext, Injectable } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import { Observable } from 'rxjs';

@@ -1,6 +1,7 @@
 import { Category } from './category.entity';
 import { OrderItem } from './order-item.entity';
 import { Review } from './review.entity';
+import { Wishlist } from './wishlist.entity';
 export declare class Product {
     id: number;
     name: string;
@@ -28,6 +29,7 @@ export declare class Product {
     metaDescription: string;
     orderItems: OrderItem[];
     reviews: Review[];
+    wishlists: Wishlist[];
     createdAt: Date;
     updatedAt: Date;
 }

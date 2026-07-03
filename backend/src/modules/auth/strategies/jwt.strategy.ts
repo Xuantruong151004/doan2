@@ -1,3 +1,7 @@
+/**
+ * JWT STRATEGY - Chiến lược xác thực Token
+ * Chức năng: Giải mã và kiểm tra tính hợp lệ của JWT token từ header, trả về thông tin user/admin tương ứng.
+ */
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';

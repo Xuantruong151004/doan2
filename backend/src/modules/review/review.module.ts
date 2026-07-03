@@ -1,3 +1,7 @@
+/**
+ * REVIEW MODULE - Quản lý đánh giá sản phẩm
+ * Chức năng: Kết nối Controller, Service và cấu hình TypeORM cho Review Entity.
+ */
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 

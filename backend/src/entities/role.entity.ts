@@ -10,6 +10,10 @@ import {
 } from 'typeorm';
 import { Permission } from './permission.entity';
 
+/**
+ * ROLE ENTITY - Vai trò của quản trị viên
+ * Chức năng: Định nghĩa các vai trò (VD: Admin, Editor) và gán quyền hạn truy cập tương ứng.
+ */
 @Entity('roles')
 export class Role {
     @PrimaryGeneratedColumn()

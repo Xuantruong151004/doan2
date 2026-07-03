@@ -5,10 +5,10 @@ import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
-    selector: 'app-login',
-    standalone: true,
-    imports: [RouterLink, FormsModule],
-    template: `
+  selector: 'app-login',
+  standalone: true,
+  imports: [RouterLink, FormsModule],
+  template: `
     <section class="auth-page">
       <div class="auth-card">
         <h1>Đăng nhập</h1>
@@ -39,7 +39,7 @@ import { AuthService } from '../../../core/services/auth.service';
       </div>
     </section>
   `,
-    styles: [`
+  styles: [`
     .auth-page {
       display: flex;
       justify-content: center;
@@ -88,34 +88,38 @@ import { AuthService } from '../../../core/services/auth.service';
     }
   `]
 })
+/**
+ * LOGIN COMPONENT - Trang đăng nhập
+ * Chức năng: Form đăng nhập, validate input, gọi API login
+ */
 export class LoginComponent {
-    email = '';
-    password = '';
-    loading = false;
-    error = '';
+  email = '';
+  password = '';
+  loading = false;
+  error = '';
 
-    constructor(
-        private authService: AuthService,
-        private router: Router,
-    ) { }
+  constructor(
+    private authService: AuthService,
+    private router: Router,
+  ) { }
 
-    login(): void {
-        if (!this.email || !this.password) {
-            this.error = 'Vui lòng nhập email và mật khẩu';
-            return;
-        }
-
-        this.loading = true;
-        this.error = '';
-
-        this.authService.login(this.email, this.password).subscribe({
-            next: () => {
-                this.router.navigate(['/']);
-            },
-            error: (err) => {
-                this.loading = false;
-                this.error = err.error?.message || 'Đăng nhập thất bại';
-            },
-        });
+  login(): void {                             // Xử lý đăng nhập
+    if (!this.email || !this.password) {
+      this.error = 'Vui lòng nhập email và mật khẩu';
+      return;
     }
+
+    this.loading = true;
+    this.error = '';
+
+    this.authService.login(this.email, this.password).subscribe({
+      next: () => {
+        this.router.navigate(['/']);    // Thành công -> về trang chủ
+      },
+      error: (err) => {
+        this.loading = false;
+        this.error = err.error?.message || 'Đăng nhập thất bại';
+      },
+    });
+  }
 }

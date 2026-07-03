@@ -28,6 +28,7 @@ export declare class JwtStrategy extends JwtStrategy_base {
         emailVerified: boolean;
         orders: import("../../../entities").Order[];
         reviews: import("../../../entities").Review[];
+        wishlists: import("../../../entities").Wishlist[];
         createdAt: Date;
         updatedAt: Date;
         lastLoginAt: Date;

@@ -1,3 +1,7 @@
+/**
+ * ADMIN SERVICE - Logic xử lý quản trị
+ * Chức năng: Quản lý tài khoản admin, phân quyền role/permission và tính toán số liệu thống kê Dashboard.
+ */
 import { Injectable, NotFoundException, ConflictException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';

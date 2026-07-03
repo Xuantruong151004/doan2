@@ -18,6 +18,11 @@ const order_module_1 = require("./modules/order/order.module");
 const user_module_1 = require("./modules/user/user.module");
 const review_module_1 = require("./modules/review/review.module");
 const admin_module_1 = require("./modules/admin/admin.module");
+const voucher_module_1 = require("./modules/voucher/voucher.module");
+const payment_module_1 = require("./modules/payment/payment.module");
+const wishlist_module_1 = require("./modules/wishlist/wishlist.module");
+const compare_module_1 = require("./modules/compare/compare.module");
+const notification_module_1 = require("./modules/notification/notification.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -51,6 +56,11 @@ exports.AppModule = AppModule = __decorate([
             user_module_1.UserModule,
             review_module_1.ReviewModule,
             admin_module_1.AdminModule,
+            voucher_module_1.VoucherModule,
+            payment_module_1.PaymentModule,
+            wishlist_module_1.WishlistModule,
+            compare_module_1.CompareModule,
+            notification_module_1.NotificationModule,
         ],
         controllers: [],
         providers: [],

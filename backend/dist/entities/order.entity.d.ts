@@ -13,7 +13,9 @@ export declare enum PaymentMethod {
     COD = "cod",
     BANK_TRANSFER = "bank_transfer",
     CREDIT_CARD = "credit_card",
-    E_WALLET = "e_wallet"
+    E_WALLET = "e_wallet",
+    VNPAY = "vnpay",
+    MOMO = "momo"
 }
 export declare enum PaymentStatus {
     PENDING = "pending",
@@ -40,6 +42,8 @@ export declare class Order {
     shippingCity: string;
     shippingDistrict: string;
     shippingWard: string;
+    voucherCode: string;
+    transactionId: string;
     notes: string;
     adminNotes: string;
     orderItems: OrderItem[];

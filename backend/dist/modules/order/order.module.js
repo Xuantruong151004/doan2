@@ -16,12 +16,18 @@ const order_entity_1 = require("../../entities/order.entity");
 const order_item_entity_1 = require("../../entities/order-item.entity");
 const product_entity_1 = require("../../entities/product.entity");
 const user_entity_1 = require("../../entities/user.entity");
+const voucher_module_1 = require("../voucher/voucher.module");
+const notification_module_1 = require("../notification/notification.module");
 let OrderModule = class OrderModule {
 };
 exports.OrderModule = OrderModule;
 exports.OrderModule = OrderModule = __decorate([
     (0, common_1.Module)({
-        imports: [typeorm_1.TypeOrmModule.forFeature([order_entity_1.Order, order_item_entity_1.OrderItem, product_entity_1.Product, user_entity_1.User])],
+        imports: [
+            typeorm_1.TypeOrmModule.forFeature([order_entity_1.Order, order_item_entity_1.OrderItem, product_entity_1.Product, user_entity_1.User]),
+            voucher_module_1.VoucherModule,
+            notification_module_1.NotificationModule,
+        ],
         controllers: [order_controller_1.OrderController],
         providers: [order_service_1.OrderService, order_scheduler_service_1.OrderSchedulerService],
         exports: [order_service_1.OrderService],

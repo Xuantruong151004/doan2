@@ -315,8 +315,12 @@ interface DashboardStats {
     }
   `]
 })
+/**
+ * DASHBOARD COMPONENT - Trang tổng quan quản trị
+ * Chức năng: Hiển thị thống kê tổng quan (doanh thu, đơn hàng...), biểu đồ và danh sách mới nhất
+ */
 export class DashboardComponent implements OnInit {
-  data = signal<DashboardStats | null>(null);
+  data = signal<DashboardStats | null>(null);  // Dữ liệu thống kê
   loading = signal(true);
 
   constructor(private http: HttpClient) { }
@@ -325,37 +329,28 @@ export class DashboardComponent implements OnInit {
     this.loadDashboardData();
   }
 
-  loadDashboardData(): void {
+  loadDashboardData(): void {                  // Gọi API lấy số liệu thống kê
     this.http.get<DashboardStats>(`${environment.apiUrl}/admin/dashboard/stats`)
       .subscribe({
         next: (response) => {
           this.data.set(response);
           this.loading.set(false);
         },
-        error: () => {
-          this.loading.set(false);
-        },
+        error: () => { this.loading.set(false); },
       });
   }
 
-  formatPrice(price: number): string {
-    return new Intl.NumberFormat('vi-VN', {
-      style: 'currency',
-      currency: 'VND',
-    }).format(price);
+  formatPrice(price: number): string {         // Format tiền VND
+    return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price);
   }
 
-  formatRevenue(revenue: number): string {
-    if (revenue >= 1000000000) {
-      return `${(revenue / 1000000000).toFixed(1)}B đ`;
-    }
-    if (revenue >= 1000000) {
-      return `${(revenue / 1000000).toFixed(1)}M đ`;
-    }
+  formatRevenue(revenue: number): string {     // Format doanh thu dạng rút gọn (1B, 1M)
+    if (revenue >= 1000000000) return `${(revenue / 1000000000).toFixed(1)}B đ`;
+    if (revenue >= 1000000) return `${(revenue / 1000000).toFixed(1)}M đ`;
     return this.formatPrice(revenue);
   }
 
-  getStatusLabel(status: string): string {
+  getStatusLabel(status: string): string {     // Display text cho trạng thái đơn hàng
     const labels: Record<string, string> = {
       pending: 'Chờ xác nhận',
       confirmed: 'Đã xác nhận',

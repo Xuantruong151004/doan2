@@ -1,3 +1,7 @@
+/**
+ * CATEGORY SERVICE - Logic xử lý danh mục
+ * Chức năng: Quản lý danh sách danh mục, xử lý phân cấp cha-con (Hierarchy tree).
+ */
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, IsNull } from 'typeorm';

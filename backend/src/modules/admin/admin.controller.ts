@@ -1,3 +1,7 @@
+/**
+ * ADMIN CONTROLLER - Trung tâm quản trị hệ thống
+ * Chức năng: Quản lý hạ tầng (Admin, Role) và cung cấp dữ liệu thống kê cho Dashboard.
+ */
 import {
     Controller,
     Get,

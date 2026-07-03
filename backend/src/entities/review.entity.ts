@@ -11,6 +11,10 @@ import { Product } from './product.entity';
 import { User } from './user.entity';
 import { Order } from './order.entity';
 
+/**
+ * REVIEW ENTITY - Đánh giá sản phẩm từ người dùng
+ * Chức năng: Lưu trữ nội dung đánh giá, số sao, hình ảnh và phản hồi của quản trị viên.
+ */
 @Entity('reviews')
 export class Review {
     @PrimaryGeneratedColumn()

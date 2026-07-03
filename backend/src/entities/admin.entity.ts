@@ -9,6 +9,10 @@ import {
 } from 'typeorm';
 import { Role } from './role.entity';
 
+/**
+ * ADMIN ENTITY - Đại diện cho quản trị viên hệ thống
+ * Chức năng: Lưu trữ thông tin tài khoản, mật khẩu (đã hash), vai trò và lịch sử đăng nhập của admin.
+ */
 @Entity('admins')
 export class Admin {
     @PrimaryGeneratedColumn()

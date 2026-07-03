@@ -1,3 +1,7 @@
+/**
+ * REVIEW CONTROLLER - Xử lý đánh giá sản phẩm
+ * Chức năng: Cho phép user gửi đánh giá, admin duyệt và phản hồi đánh giá
+ */
 import {
     Controller,
     Get,

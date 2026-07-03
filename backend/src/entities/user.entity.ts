@@ -8,6 +8,7 @@ import {
 } from 'typeorm';
 import { Order } from './order.entity';
 import { Review } from './review.entity';
+import { Wishlist } from './wishlist.entity';
 
 export enum CustomerType {
     REGULAR = 'regular',
@@ -16,6 +17,10 @@ export enum CustomerType {
     PLATINUM = 'platinum',
 }
 
+/**
+ * USER ENTITY - Đại diện cho khách hàng
+ * Chức năng: Lưu trữ thông tin tài khoản khách hàng, địa chỉ, điểm tích lũy và loại thành viên.
+ */
 @Entity('users')
 export class User {
     @PrimaryGeneratedColumn()
@@ -76,6 +81,9 @@ export class User {
 
     @OneToMany(() => Review, (review) => review.user)
     reviews: Review[];
+
+    @OneToMany(() => Wishlist, (wishlist) => wishlist.user)
+    wishlists: Wishlist[];
 
     @CreateDateColumn()
     createdAt: Date;

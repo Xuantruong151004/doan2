@@ -1,3 +1,7 @@
+/**
+ * APP MODULE - Module gốc của Backend
+ * Chức năng: Cấu hình hệ thống (Config, Database, Schedule) và kết nối các module chức năng (Auth, Product, Order...)
+ */
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
@@ -11,6 +15,12 @@ import { OrderModule } from './modules/order/order.module';
 import { UserModule } from './modules/user/user.module';
 import { ReviewModule } from './modules/review/review.module';
 import { AdminModule } from './modules/admin/admin.module';
+import { VoucherModule } from './modules/voucher/voucher.module';
+import { PaymentModule } from './modules/payment/payment.module';
+import { WishlistModule } from './modules/wishlist/wishlist.module';
+import { CompareModule } from './modules/compare/compare.module';
+
+import { NotificationModule } from './modules/notification/notification.module';
 
 @Module({
     imports: [
@@ -40,6 +50,8 @@ import { AdminModule } from './modules/admin/admin.module';
             inject: [ConfigService],
         }),
 
+
+
         // Feature Modules
         AuthModule,
         ProductModule,
@@ -48,6 +60,11 @@ import { AdminModule } from './modules/admin/admin.module';
         UserModule,
         ReviewModule,
         AdminModule,
+        VoucherModule,
+        PaymentModule,
+        WishlistModule,
+        CompareModule,
+        NotificationModule,
     ],
     controllers: [],
     providers: [],

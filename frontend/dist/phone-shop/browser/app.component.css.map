@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["angular:styles/component:css;9c7ef3759cecce62cca7317b83bfd6abe8d0afc9970622f40366acbe68be6d01;D:/quan_ly_dien_thoai/frontend/src/app/app.component.ts"],
+  "sourcesContent": ["\n    :host {\n      display: flex;\n      flex-direction: column;\n      min-height: 100vh;\n    }\n    .main-content {\n      flex: 1;\n      padding-top: 70px;\n    }\n  "],
+  "mappings": ";AACI;AACE,WAAS;AACT,kBAAgB;AAChB,cAAY;AACd;AACA,CAAC;AACC,QAAM;AACN,eAAa;AACf;",
+  "names": []
+}

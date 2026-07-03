@@ -5,6 +5,10 @@ import { Repository } from 'typeorm';
 import { Review } from '../../entities/review.entity';
 import { CreateReviewDto, UpdateReviewDto } from './dto/review.dto';
 
+/**
+ * REVIEW SERVICE - Quản lý logic đánh giá
+ * Chức năng: Lưu trữ, tìm kiếm, duyệt và phản hồi đánh giá sản phẩm.
+ */
 @Injectable()
 export class ReviewService {
     constructor(

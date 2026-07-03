@@ -1,3 +1,7 @@
+/**
+ * AUTH CONTROLLER - API xác thực người dùng
+ * Chức năng: Cung cấp các endpoint đăng ký khách hàng, đăng nhập (Khách hàng & Admin).
+ */
 import { Controller, Post, Body, HttpCode, HttpStatus } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { RegisterDto, LoginDto, AdminLoginDto } from './dto/auth.dto';

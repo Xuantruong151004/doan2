@@ -23,4 +23,9 @@ __exportStar(require("./review.entity"), exports);
 __exportStar(require("./role.entity"), exports);
 __exportStar(require("./permission.entity"), exports);
 __exportStar(require("./admin.entity"), exports);
+__exportStar(require("./voucher.entity"), exports);
+__exportStar(require("./voucher-usage.entity"), exports);
+__exportStar(require("./payment-transaction.entity"), exports);
+__exportStar(require("./wishlist.entity"), exports);
+__exportStar(require("./notification.entity"), exports);
 //# sourceMappingURL=index.js.map

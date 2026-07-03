@@ -10,6 +10,10 @@ import {
 } from 'typeorm';
 import { Product } from './product.entity';
 
+/**
+ * CATEGORY ENTITY - Danh mục sản phẩm
+ * Chức năng: Quản lý tên, mô tả, hình ảnh và phân cấp cha-con của các danh mục sản phẩm.
+ */
 @Entity('categories')
 export class Category {
     @PrimaryGeneratedColumn()

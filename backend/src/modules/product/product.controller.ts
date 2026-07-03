@@ -1,3 +1,7 @@
+/**
+ * PRODUCT CONTROLLER - Xử lý API sản phẩm
+ * Chức năng: Cung cấp API tìm kiếm, xem chi tiết (Public) và quản lý sản phẩm, tồn kho (Admin).
+ */
 import {
     Controller,
     Get,

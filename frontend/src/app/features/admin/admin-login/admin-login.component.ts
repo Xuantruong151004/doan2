@@ -6,10 +6,10 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from '@environments/environment';
 
 @Component({
-    selector: 'app-admin-login',
-    standalone: true,
-    imports: [FormsModule],
-    template: `
+  selector: 'app-admin-login',
+  standalone: true,
+  imports: [FormsModule],
+  template: `
     <div class="admin-login-page">
       <div class="login-card">
         <div class="login-header">
@@ -39,7 +39,7 @@ import { environment } from '@environments/environment';
       </div>
     </div>
   `,
-    styles: [`
+  styles: [`
     .admin-login-page {
       min-height: 100vh;
       display: flex;
@@ -97,39 +97,45 @@ import { environment } from '@environments/environment';
     }
   `]
 })
+/**
+ * ADMIN LOGIN COMPONENT - Đăng nhập quản trị
+ * Chức năng: Form đăng nhập dành riêng cho admin, lưu adminToken
+ */
 export class AdminLoginComponent {
-    email = '';
-    password = '';
-    loading = false;
-    error = '';
+  email = '';
+  password = '';
+  loading = false;
+  error = '';
 
-    constructor(
-        private http: HttpClient,
-        private router: Router,
-    ) { }
+  constructor(
+    private http: HttpClient,
+    private router: Router,
+  ) { }
 
-    login(): void {
-        if (!this.email || !this.password) {
-            this.error = 'Vui lòng nhập email và mật khẩu';
-            return;
-        }
-
-        this.loading = true;
-        this.error = '';
-
-        this.http.post<any>(`${environment.apiUrl}/auth/admin/login`, {
-            email: this.email,
-            password: this.password,
-        }).subscribe({
-            next: (response) => {
-                localStorage.setItem('adminToken', response.accessToken);
-                localStorage.setItem('adminUser', JSON.stringify(response.admin));
-                this.router.navigate(['/admin/dashboard']);
-            },
-            error: (err) => {
-                this.loading = false;
-                this.error = err.error?.message || 'Đăng nhập thất bại';
-            },
-        });
+  login(): void {                       // Xử lý đăng nhập admin
+    if (!this.email || !this.password) {
+      this.error = 'Vui lòng nhập email và mật khẩu';
+      return;
     }
+
+    this.loading = true;
+    this.error = '';
+
+    // Gọi API login admin (endpoint riêng)
+    this.http.post<any>(`${environment.apiUrl}/auth/admin/login`, {
+      email: this.email,
+      password: this.password,
+    }).subscribe({
+      next: (response) => {
+        // Lưu token và thông tin admin vào localStorage riêng
+        localStorage.setItem('adminToken', response.accessToken);
+        localStorage.setItem('adminUser', JSON.stringify(response.admin));
+        this.router.navigate(['/admin/dashboard']);  // Chuyển hướng vào dashboard
+      },
+      error: (err) => {
+        this.loading = false;
+        this.error = err.error?.message || 'Đăng nhập thất bại';
+      },
+    });
+  }
 }

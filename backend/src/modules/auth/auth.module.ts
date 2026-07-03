@@ -1,3 +1,7 @@
+/**
+ * AUTH MODULE - Quản lý bảo mật và xác thực
+ * Chức năng: Cấu hình JWT, Passport và kết nối các thành phần xác thực (Controller, Service, Strategy).
+ */
 import { Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';

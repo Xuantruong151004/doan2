@@ -13,6 +13,7 @@ exports.User = exports.CustomerType = void 0;
 const typeorm_1 = require("typeorm");
 const order_entity_1 = require("./order.entity");
 const review_entity_1 = require("./review.entity");
+const wishlist_entity_1 = require("./wishlist.entity");
 var CustomerType;
 (function (CustomerType) {
     CustomerType["REGULAR"] = "regular";
@@ -95,6 +96,10 @@ __decorate([
     (0, typeorm_1.OneToMany)(() => review_entity_1.Review, (review) => review.user),
     __metadata("design:type", Array)
 ], User.prototype, "reviews", void 0);
+__decorate([
+    (0, typeorm_1.OneToMany)(() => wishlist_entity_1.Wishlist, (wishlist) => wishlist.user),
+    __metadata("design:type", Array)
+], User.prototype, "wishlists", void 0);
 __decorate([
     (0, typeorm_1.CreateDateColumn)(),
     __metadata("design:type", Date)

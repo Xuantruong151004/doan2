@@ -9,6 +9,10 @@ import {
 import { Order } from './order.entity';
 import { Product } from './product.entity';
 
+/**
+ * ORDER ITEM ENTITY - Chi tiết sản phẩm trong đơn hàng
+ * Chức năng: Lưu trữ danh sách sản phẩm khách đã mua, giá tại thời điểm đặt và số lượng.
+ */
 @Entity('order_items')
 export class OrderItem {
     @PrimaryGeneratedColumn()
@@ -28,7 +32,7 @@ export class OrderItem {
     @JoinColumn({ name: 'product_id' })
     product: Product;
 
-    // Product snapshot at time of order
+    // Thông tin sản phẩm tại thời điểm đặt hàng (Snapshot)
     @Column({ length: 255 })
     productName: string;
 
@@ -38,7 +42,7 @@ export class OrderItem {
     @Column({ length: 500, nullable: true })
     productImage: string;
 
-    // Pricing
+    // Giá và số lượng
     @Column({ type: 'decimal', precision: 15, scale: 2 })
     unitPrice: number;
 

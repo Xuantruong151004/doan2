@@ -96,6 +96,10 @@ import { AuthService } from '../../../core/services/auth.service';
     }
   `]
 })
+/**
+ * REGISTER COMPONENT - Trang đăng ký
+ * Chức năng: Form đăng ký tài khoản mới, validate input, gọi API đăng ký
+ */
 export class RegisterComponent {
   fullName = '';
   email = '';
@@ -109,16 +113,14 @@ export class RegisterComponent {
     private router: Router,
   ) { }
 
-  register(): void {
+  register(): void {                          // Xử lý đăng ký
     // Trim whitespace
     this.fullName = this.fullName?.trim() || '';
     this.email = this.email?.trim() || '';
     this.password = this.password?.trim() || '';
 
-    console.log('Register called with:', { fullName: this.fullName, email: this.email, password: this.password ? '***' : '' });
-
+    // Validate
     if (!this.fullName || !this.email || !this.password) {
-      console.log('Validation failed:', { fullName: !!this.fullName, email: !!this.email, password: !!this.password });
       this.error = 'Vui lòng điền đầy đủ thông tin';
       return;
     }
@@ -131,6 +133,7 @@ export class RegisterComponent {
     this.loading = true;
     this.error = '';
 
+    // Gọi API đăng ký
     this.authService.register({
       email: this.email,
       password: this.password,
@@ -138,7 +141,7 @@ export class RegisterComponent {
       phone: this.phone,
     }).subscribe({
       next: () => {
-        this.router.navigate(['/']);
+        this.router.navigate(['/']);          // Thành công -> về trang chủ
       },
       error: (err) => {
         this.loading = false;

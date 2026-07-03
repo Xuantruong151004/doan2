@@ -138,6 +138,44 @@ export interface AuthResponse {
     accessToken: string;
 }
 
+// Voucher Model
+export type VoucherType = 'percentage' | 'fixed_amount' | 'free_shipping';
+
+export interface Voucher {
+    id: number;
+    code: string;
+    name: string;
+    description?: string;
+    type: VoucherType;
+    value: number;
+    minOrderAmount: number;
+    maxDiscountAmount?: number;
+    usageLimit: number;
+    usedCount: number;
+    userUsageLimit: number;
+    startDate: Date;
+    endDate: Date;
+    isActive: boolean;
+    applicableCategories?: number[];
+    applicableProducts?: number[];
+    userRemainingUsage?: number;
+    createdAt: Date;
+    updatedAt: Date;
+}
+
+export interface VoucherValidation {
+    valid: boolean;
+    voucher: {
+        id: number;
+        code: string;
+        name: string;
+        type: VoucherType;
+        value: number;
+    };
+    discountAmount: number;
+    message: string;
+}
+
 // API Response
 export interface ApiResponse<T> {
     data: T;
@@ -148,3 +186,54 @@ export interface ApiResponse<T> {
         totalPages: number;
     };
 }
+
+// Wishlist Model
+export interface WishlistItem {
+    id: number;
+    product: Product;         // TypeORM relation - luôn có sau khi load
+    addedAt: Date;
+}
+
+// Payment Transaction Model
+export interface PaymentTransaction {
+    id: number;
+    orderId: number;
+    orderCode?: string;
+    provider: 'vnpay' | 'momo' | 'bank_transfer' | 'cod';
+    amount: number;
+    status: 'pending' | 'success' | 'failed' | 'refunded';
+    transactionId?: string;
+    paymentUrl?: string;
+    paidAt?: Date;
+    createdAt: Date;
+}
+
+// Admin User Model
+export interface AdminUser {
+    id: number;
+    email: string;
+    fullName: string;
+    roleId?: number;
+    role?: Role;
+    isActive: boolean;
+    lastLoginAt?: Date;
+    createdAt: Date;
+}
+
+// Role Model
+export interface Role {
+    id: number;
+    name: string;
+    description?: string;
+    permissions?: Permission[];
+    createdAt: Date;
+}
+
+// Permission Model
+export interface Permission {
+    id: number;
+    resource: string;
+    action: string;
+    description?: string;
+}
+

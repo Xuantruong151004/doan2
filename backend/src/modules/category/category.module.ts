@@ -1,3 +1,7 @@
+/**
+ * CATEGORY MODULE - Quản lý danh mục
+ * Chức năng: Kết nối Controller, Service và cấu hình TypeORM cho Category Entity.
+ */
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 

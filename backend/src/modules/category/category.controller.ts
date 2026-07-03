@@ -1,3 +1,7 @@
+/**
+ * CATEGORY CONTROLLER - API xử lý danh mục sản phẩm
+ * Chức năng: Cung cấp API xem danh sách, sơ đồ phân cấp (Public) và quản lý danh mục (Admin).
+ */
 import {
     Controller,
     Get,

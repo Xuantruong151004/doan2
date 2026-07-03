@@ -1,10 +1,13 @@
 import { Component, OnInit, signal } from '@angular/core';
-import { RouterLink, ActivatedRoute } from '@angular/router';
+import { RouterLink, ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 import { ProductService, ProductQuery } from '../../../core/services/product.service';
 import { CategoryService } from '../../../core/services/category.service';
 import { CartService } from '../../../core/services/cart.service';
+import { WishlistService } from '../../../core/services/wishlist.service';
+import { CompareService } from '../../../core/services/compare.service';
+import { AuthService } from '../../../core/services/auth.service';
 import { Product, Category } from '../../../core/models';
 
 @Component({
@@ -15,7 +18,44 @@ import { Product, Category } from '../../../core/models';
     <section class="products-page">
       <div class="container">
         <div class="page-header">
-          <h1>Sản phẩm</h1>
+          <!-- Flash Sale Area -->
+          <div class="promo-section">
+            
+            <div class="flash-sale-container">
+              <div class="flash-header">
+                <h2><span class="material-icons">bolt</span> FLASH SALE MỖI NGÀY</h2>
+                <div class="countdown">
+                  <span>05</span> Giờ <span>45</span> Phút <span>30</span> Giây
+                </div>
+              </div>
+              
+              <div class="flash-products">
+                @for (product of flashSaleProducts(); track product.id) {
+                  <div class="product-card">
+                    <a [routerLink]="['/products', product.slug]" class="image-wrapper">
+                      @if (product.salePrice) {
+                        <span class="badge badge-danger">Giảm {{ getDiscountPercent(product) }}%</span>
+                      }
+                      <img [src]="product.imageUrl || 'https://placehold.co/300x300/f8fafc/94a3b8?text=No+Image'" [alt]="product.name" (error)="product.imageUrl = 'https://placehold.co/300x300/f8fafc/94a3b8?text=No+Image'">
+                    </a>
+                    <div class="content">
+                      <a [routerLink]="['/products', product.slug]" class="name">{{ product.name }}</a>
+                      <div class="price-wrapper">
+                        <span class="price">{{ formatPrice(product.salePrice || product.price) }}</span>
+                        @if (product.salePrice) {
+                          <span class="original-price">{{ formatPrice(product.price) }}</span>
+                        }
+                      </div>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="products-header">
+          <h2>Tất cả sản phẩm</h2>
           <p>{{ total() }} sản phẩm được tìm thấy</p>
         </div>
 
@@ -69,10 +109,12 @@ import { Product, Category } from '../../../core/models';
           <!-- Product Grid -->
           <div class="products-main">
             <!-- Search & Sort -->
+            <!-- Search (moved to header, but keep sort) -->
             <div class="products-toolbar">
-              <div class="search-box">
-                <span class="material-icons">search</span>
-                <input type="text" placeholder="Tìm kiếm sản phẩm..." [(ngModel)]="searchQuery" (keyup.enter)="applyFilters()">
+              <div class="active-filters">
+                 @if (searchQuery) {
+                   <span class="filter-chip">Tìm kiếm: {{ searchQuery }} <button (click)="searchQuery=''; applyFilters()">&times;</button></span>
+                 }
               </div>
               <select [(ngModel)]="sortOption" (change)="applyFilters()">
                 <option value="createdAt-DESC">Mới nhất</option>
@@ -93,15 +135,37 @@ import { Product, Category } from '../../../core/models';
                 <p>Không tìm thấy sản phẩm nào</p>
               </div>
             } @else {
+              <!-- Compare Bar -->
+              @if (compareService.count() > 0) {
+                <div class="compare-bar">
+                  <span class="compare-bar-text">
+                    <span class="material-icons">compare_arrows</span>
+                    {{ compareService.count() }} sản phẩm đang so sánh
+                  </span>
+                  <a routerLink="/compare" class="btn btn-primary btn-sm">Xem so sánh</a>
+                  <button class="btn btn-secondary btn-sm" (click)="compareService.clearCompare()">Xóa tất cả</button>
+                </div>
+              }
               <div class="product-grid">
                 @for (product of products(); track product.id) {
                   <div class="product-card">
-                    <a [routerLink]="['/products', product.slug]" class="image-wrapper">
-                      @if (product.salePrice) {
-                        <span class="badge">Giảm {{ getDiscountPercent(product) }}%</span>
-                      }
-                      <img [src]="product.imageUrl || 'https://via.placeholder.com/300x300?text=' + product.name" [alt]="product.name">
-                    </a>
+                    <div class="image-wrapper" style="position:relative">
+                      <a [routerLink]="['/products', product.slug]" class="image-link">
+                        @if (product.salePrice) {
+                          <span class="badge">Giảm {{ getDiscountPercent(product) }}%</span>
+                        }
+                        <img [src]="product.imageUrl || 'https://placehold.co/300x300/f8fafc/94a3b8?text=No+Image'" [alt]="product.name" (error)="product.imageUrl = 'https://placehold.co/300x300/f8fafc/94a3b8?text=No+Image'">
+                      </a>
+                      <!-- Overlay action buttons -->
+                      <div class="card-overlay">
+                        <button class="overlay-btn" [class.active]="wishlistService.isInWishlist(product.id)" title="Yêu thích" (click)="toggleWishlist($event, product)">
+                          <span class="material-icons">{{ wishlistService.isInWishlist(product.id) ? 'favorite' : 'favorite_border' }}</span>
+                        </button>
+                        <button class="overlay-btn" [class.compare-active]="compareService.isInCompare(product.id)" title="So sánh" (click)="toggleCompare($event, product)">
+                          <span class="material-icons">compare_arrows</span>
+                        </button>
+                      </div>
+                    </div>
                     <div class="content">
                       <span class="brand">{{ product.brand }}</span>
                       <a [routerLink]="['/products', product.slug]" class="name">{{ product.name }}</a>
@@ -143,17 +207,103 @@ import { Product, Category } from '../../../core/models';
       padding: 40px 0;
     }
 
-    .page-header {
-      margin-bottom: 30px;
+    .products-page {
+      padding: 20px 0 60px 0;
     }
 
-    .page-header h1 {
-      font-size: 32px;
-      font-weight: 700;
-      margin-bottom: 8px;
+    /* Promo Section */
+    .promo-section {
+      margin-bottom: 40px;
     }
 
-    .page-header p {
+    .main-banner {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      margin-bottom: 24px;
+    }
+
+    .banner-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.5s;
+    }
+    .main-banner:hover .banner-img { transform: scale(1.02); }
+
+    .flash-sale-container {
+      background: linear-gradient(135deg, #f05123 0%, #ff7e5a 100%);
+      border-radius: 16px;
+      padding: 2px;
+      box-shadow: 0 10px 25px rgba(240, 81, 35, 0.2);
+    }
+
+    .flash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      color: white;
+    }
+
+    .flash-header h2 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .flash-header h2 .material-icons {
+      font-size: 28px;
+      color: #ffd700;
+    }
+
+    .countdown {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .countdown span {
+      background: #0f172a;
+      color: white;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    .flash-products {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      padding: 16px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 0 0 14px 14px;
+    }
+
+    .products-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .products-header h2 {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .products-header p {
       color: var(--text-secondary);
     }
 
@@ -215,26 +365,31 @@ import { Product, Category } from '../../../core/models';
       justify-content: space-between;
       align-items: center;
       margin-bottom: 24px;
-      gap: 16px;
     }
 
-    .search-box {
-      flex: 1;
-      max-width: 400px;
+    .active-filters {
+      display: flex;
+      gap: 10px;
+    }
+
+    .filter-chip {
+      background: #fff1f2;
+      color: var(--danger);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
       display: flex;
       align-items: center;
-      background: white;
-      border: 1px solid var(--border-color);
-      border-radius: var(--border-radius-sm);
-      padding: 0 12px;
+      gap: 8px;
     }
-
-    .search-box input {
-      flex: 1;
-      padding: 12px;
-      border: none;
+    
+    .filter-chip button {
       background: none;
-      outline: none;
+      border: none;
+      color: var(--danger);
+      cursor: pointer;
+      font-size: 16px;
     }
 
     .products-toolbar select {
@@ -278,10 +433,109 @@ import { Product, Category } from '../../../core/models';
         display: none;
       }
     }
+
+    /* Overlay buttons */
+    .image-wrapper {
+      position: relative;
+      overflow: hidden;
+      padding-top: 100%;
+      background: #f8fafc;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .image-link {
+      display: block;
+      position: absolute;
+      inset: 0;
+    }
+
+    .image-link img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 85%;
+      height: 85%;
+      object-fit: contain;
+      transition: all 0.5s ease;
+    }
+
+    .product-card:hover .image-link img {
+      transform: translate(-50%, -58%) scale(1.08);
+    }
+
+    .card-overlay {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      opacity: 0;
+      transform: translateX(8px);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .product-card:hover .card-overlay {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .overlay-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: white;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      transition: all 0.2s;
+    }
+
+    .overlay-btn .material-icons { font-size: 18px; }
+
+    .overlay-btn:hover, .overlay-btn.active {
+      background: #ef4444;
+      color: white;
+    }
+
+    .overlay-btn.compare-active {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Compare bar */
+    .compare-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: linear-gradient(135deg, #dbeafe, #eff6ff);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .compare-bar-text {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--primary);
+      flex: 1;
+    }
+
+    .compare-bar-text .material-icons { font-size: 18px; }
   `]
 })
 export class ProductListComponent implements OnInit {
   products = signal<Product[]>([]);
+  flashSaleProducts = signal<Product[]>([]);
   categories = signal<Category[]>([]);
   loading = signal(true);
   total = signal(0);
@@ -303,16 +557,33 @@ export class ProductListComponent implements OnInit {
     private categoryService: CategoryService,
     private cartService: CartService,
     private route: ActivatedRoute,
+    private router: Router,
+    public wishlistService: WishlistService,
+    public compareService: CompareService,
+    private authService: AuthService,
   ) { }
 
   ngOnInit(): void {
     this.loadCategories();
+    this.loadFlashSaleProducts();
 
     // Check for query params
     this.route.queryParams.subscribe(params => {
-      if (params['categoryId']) {
+      let changed = false;
+      
+      if (params['categoryId'] !== undefined) {
         this.selectedCategory = +params['categoryId'];
+        changed = true;
       }
+      if (params['search'] !== undefined) {
+        this.searchQuery = params['search'];
+        changed = true;
+      }
+      if (params['brand'] !== undefined) {
+        this.selectedBrand = params['brand'];
+        changed = true;
+      }
+
       this.loadProducts();
     });
   }
@@ -320,6 +591,15 @@ export class ProductListComponent implements OnInit {
   private loadCategories(): void {
     this.categoryService.getCategories().subscribe({
       next: (categories) => this.categories.set(categories),
+    });
+  }
+
+  private loadFlashSaleProducts(): void {
+    // Tải 4 sản phẩm bất kỳ hoặc đang giảm giá mạnh để làm Flash Sale (không phụ thuộc bộ lọc)
+    this.productService.getProducts({ page: 1, limit: 4, sortBy: 'salePrice', sortOrder: 'ASC' }).subscribe({
+      next: (response) => {
+        this.flashSaleProducts.set(response.data);
+      }
     });
   }
 
@@ -367,6 +647,27 @@ export class ProductListComponent implements OnInit {
   addToCart(product: Product): void {
     if (!this.cartService.addToCart(product, 1)) {
       alert('Vui lòng đăng nhập để thêm sản phẩm vào giỏ hàng');
+    }
+  }
+
+  toggleWishlist(event: Event, product: Product): void {
+    event.preventDefault();
+    event.stopPropagation();
+    if (!this.authService.isLoggedIn()) {
+      this.router.navigate(['/login']);
+      return;
+    }
+    this.wishlistService.toggle(product.id).subscribe();
+  }
+
+  toggleCompare(event: Event, product: Product): void {
+    event.preventDefault();
+    event.stopPropagation();
+    if (this.compareService.isInCompare(product.id)) {
+      this.compareService.removeFromCompare(product.id);
+    } else {
+      const added = this.compareService.addToCompare(product);
+      if (!added) alert('Chỉ có thể so sánh tối đa 4 sản phẩm');
     }
   }
 

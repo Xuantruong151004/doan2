@@ -15,6 +15,7 @@ export declare class CreateOrderDto {
     discountAmount?: number;
     shippingFee?: number;
     notes?: string;
+    voucherCode?: string;
 }
 export declare class UpdateOrderStatusDto {
     status: OrderStatus;

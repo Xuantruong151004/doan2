@@ -1,3 +1,7 @@
+/**
+ * ADMIN MODULE - Phân hệ quản trị
+ * Chức năng: Kết nối Controller, Service và cấu hình toàn bộ Entity cần thiết cho hoạt động quản trị.
+ */
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 

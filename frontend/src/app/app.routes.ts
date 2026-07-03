@@ -29,6 +29,14 @@ export const routes: Routes = [
         canActivate: [authGuard],
     },
     {
+        path: 'wishlist',
+        loadComponent: () => import('./features/wishlist/wishlist.component').then(m => m.WishlistComponent),
+    },
+    {
+        path: 'compare',
+        loadComponent: () => import('./features/compare/compare.component').then(m => m.CompareComponent),
+    },
+    {
         path: 'login',
         loadComponent: () => import('./features/auth/login/login.component').then(m => m.LoginComponent),
     },

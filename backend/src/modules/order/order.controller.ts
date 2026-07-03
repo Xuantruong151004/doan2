@@ -1,3 +1,7 @@
+/**
+ * ORDER CONTROLLER - API xử lý đơn hàng
+ * Chức năng: Đặt hàng, theo dõi đơn hàng của user và các API quản lý, cập nhật trạng thái đơn (Admin).
+ */
 import {
     Controller,
     Get,

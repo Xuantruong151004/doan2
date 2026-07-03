@@ -11,7 +11,12 @@ import {
 import { Category } from './category.entity';
 import { OrderItem } from './order-item.entity';
 import { Review } from './review.entity';
+import { Wishlist } from './wishlist.entity';
 
+/**
+ * PRODUCT ENTITY - Đại diện cho sản phẩm điện thoại
+ * Chức năng: Lưu trữ thông tin chi tiết sản phẩm, giá bán, tồn kho, hình ảnh và SEO.
+ */
 @Entity('products')
 export class Product {
     @PrimaryGeneratedColumn()
@@ -26,7 +31,7 @@ export class Product {
     @Column({ type: 'text', nullable: true })
     description: string;
 
-    // Pricing
+    // Giá cả
     @Column({ type: 'decimal', precision: 15, scale: 2 })
     price: number;
 
@@ -36,7 +41,7 @@ export class Product {
     @Column({ type: 'decimal', precision: 15, scale: 2, nullable: true })
     costPrice: number;
 
-    // Inventory
+    // Kho hàng
     @Column({ length: 100, unique: true, nullable: true })
     sku: string;
 
@@ -46,7 +51,7 @@ export class Product {
     @Column({ default: 10 })
     lowStockThreshold: number;
 
-    // Product Details
+    // Chi tiết sản phẩm
     @Column({ length: 100, nullable: true })
     brand: string;
 
@@ -62,18 +67,18 @@ export class Product {
     @Column({ length: 50, nullable: true })
     ram: string;
 
-    // Images
+    // Hình ảnh
     @Column({ length: 500, nullable: true })
     imageUrl: string;
 
     @Column({ type: 'json', nullable: true })
     gallery: string[];
 
-    // Specifications
+    // Thông số kỹ thuật
     @Column({ type: 'json', nullable: true })
     specifications: Record<string, any>;
 
-    // Category
+    // Danh mục
     @Column({ nullable: true })
     categoryId: number;
 
@@ -81,7 +86,7 @@ export class Product {
     @JoinColumn({ name: 'category_id' })
     category: Category;
 
-    // Status
+    // Trạng thái
     @Column({ default: true })
     isActive: boolean;
 
@@ -95,14 +100,17 @@ export class Product {
     @Column({ type: 'text', nullable: true })
     metaDescription: string;
 
-    // Relations
+    // Quan hệ
     @OneToMany(() => OrderItem, (orderItem) => orderItem.product)
     orderItems: OrderItem[];
 
     @OneToMany(() => Review, (review) => review.product)
     reviews: Review[];
 
-    // Timestamps
+    @OneToMany(() => Wishlist, (wishlist) => wishlist.product)
+    wishlists: Wishlist[];
+
+    // Thời gian
     @CreateDateColumn()
     createdAt: Date;
 

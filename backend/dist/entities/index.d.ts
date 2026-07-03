@@ -7,3 +7,8 @@ export * from './review.entity';
 export * from './role.entity';
 export * from './permission.entity';
 export * from './admin.entity';
+export * from './voucher.entity';
+export * from './voucher-usage.entity';
+export * from './payment-transaction.entity';
+export * from './wishlist.entity';
+export * from './notification.entity';

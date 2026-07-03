@@ -1,3 +1,7 @@
+/**
+ * USER CONTROLLER - Quản lý tài khoản người dùng
+ * Chức năng: Xem/sửa profile cá nhân, admin quản lý danh sách user và trạng thái hoạt động
+ */
 import {
     Controller,
     Get,
